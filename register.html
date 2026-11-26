@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Student Registration | LPU Lost & Found System</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="top-bar"><div class="container">
+    <span>🎒 Lovely Professional University Campus Lost & Found Community</span>
+    <span>Helpline: <strong>01824-517000</strong> | <a href="admin.html">Admin Portal</a></span>
+  </div></div>
+  <nav class="navbar"><div class="nav-container">
+    <a href="index.html" class="nav-brand"><span class="nav-logo-badge">LPU</span><span>Lost<span class="highlight">&</span>Found</span></a>
+    <button class="hamburger" id="hamburgerBtn" aria-label="Toggle menu">☰</button>
+    <ul class="nav-menu" id="navMenu">
+      <li><a href="index.html" class="nav-link">🏠 Home</a></li><li><a href="post.html" class="nav-link">➕ Post Item</a></li><li><a href="admin.html" class="nav-link">🛡️ Admin Panel</a></li>
+      <li id="navLoginLink"><a href="login.html" class="nav-link">🔑 Student Login</a></li><li><div id="navUserPill" class="user-pill" style="display:none"></div></li>
+    </ul>
+    <div class="nav-actions"><div class="notif-wrapper"><button class="notif-btn" id="notifBtn" title="Notifications" aria-label="Notifications">🔔<span class="notif-badge" id="notifBadge" style="display:none">0</span></button><div class="notif-dropdown" id="notifDropdown"><div class="notif-header"><h4>🔔 Campus Updates</h4><button class="clear-notif-btn" onclick="markAllNotificationsRead()">Mark read</button></div><div class="notif-list" id="notifList"></div></div></div></div>
+  </div></nav>
+  <main class="page-wrapper"><div class="container">
+    <div class="form-card">
+      <div class="form-header"><h2>📝 Create Student Account</h2><p>Register once using your registration number. You can use it as your username every time you log in.</p></div>
+      <div style="background:#fff7ed;border-left:3px solid #f97316;padding:12px 14px;font-size:13px;color:#9a3412;border-radius:4px;margin-bottom:20px;">Your registration number must be unique. Use an email address you can access. This demo does not verify official LPU identity or send email verification.</div>
+      <form id="studentRegisterForm" onsubmit="registerStudent(event)">
+        <div class="form-group"><label for="registerName">Full Name <span class="req">*</span></label><input type="text" id="registerName" class="form-control" placeholder="Enter your full name" autocomplete="name" required minlength="2" maxlength="80"></div>
+        <div class="form-row">
+          <div class="form-group"><label for="registerReg">LPU Registration Number <span class="req">*</span></label><input type="text" id="registerReg" class="form-control" placeholder="e.g. 12214582" autocomplete="username" required minlength="5" maxlength="20" pattern="[A-Za-z0-9-]+"></div>
+          <div class="form-group"><label for="registerEmail">Email Address <span class="req">*</span></label><input type="email" id="registerEmail" class="form-control" placeholder="name@example.com" autocomplete="email" required maxlength="120"></div>
+        </div>
+        <div class="form-row">
+          <div class="form-group"><label for="registerSection">Section / Group</label><input type="text" id="registerSection" class="form-control" placeholder="e.g. K22SE" maxlength="30"></div>
+          <div class="form-group"><label for="registerPhone">Mobile Number (Optional)</label><input type="tel" id="registerPhone" class="form-control" placeholder="Enter mobile number" autocomplete="tel" maxlength="25"></div>
+        </div>
+        <div class="form-row">
+          <div class="form-group"><label for="registerPassword">Create Password <span class="req">*</span></label><input type="password" id="registerPassword" class="form-control" placeholder="At least 8 characters" autocomplete="new-password" required minlength="8" maxlength="72"></div>
+          <div class="form-group"><label for="registerConfirmPassword">Confirm Password <span class="req">*</span></label><input type="password" id="registerConfirmPassword" class="form-control" placeholder="Re-enter password" autocomplete="new-password" required minlength="8" maxlength="72"></div>
+        </div>
+        <button type="submit" class="btn btn-primary btn-block" style="padding:12px;font-size:15px;margin-top:10px;">🎓 Create Account</button>
+      </form>
+      <div style="text-align:center;margin-top:22px;padding-top:18px;border-top:1px solid #e9ecef;font-size:14px;color:#6c757d;">Already registered? <a href="login.html" style="color:#ff6f00;font-weight:600;">Login here</a></div>
+    </div>
+  </div></main>
+  <footer class="footer"><div class="container"><div class="footer-content">
+    <div><h4>LPU Lost & Found System</h4><p>An initiative to help Lovely Professional University students, faculty, and campus staff locate, report, and safely claim lost belongings across campus.</p><p>Lovely Professional University, Jalandhar - Delhi G.T. Road, Phagwara, Punjab (India) - 144411</p></div>
+    <div><h4>Quick Links</h4><ul class="footer-links"><li><a href="index.html">🏠 Home Feed</a></li><li><a href="post.html">➕ Report an Item</a></li><li><a href="login.html">🔑 Student Login</a></li><li><a href="admin.html">🛡️ Admin Moderation</a></li></ul></div>
+    <div><h4>Help & Security</h4><p>📍 Central Security Office, Block 29</p><p>📞 Security Helpline: 01824-517000</p><p>📧 support: lostandfound@lpu.in</p></div>
+  </div><div class="footer-bottom"><p>LPU Lost & Found Portal | Lovely Professional University</p><p class="footer-credit">Student project prototype — not an official LPU service.</p></div></div></footer>
+  <div class="toast-container"></div>
+  <script src="app.js"></script>
+</body>
+</html>
